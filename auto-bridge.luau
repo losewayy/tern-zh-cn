@@ -23,8 +23,9 @@ local cache = {}
 local scope = "main#panel > .tn-stage > .pf.sheet > .pf-scroll > "
 local version0930 = "tern 0.9.30 (fe54a4c)"
 local version0936 = "tern 0.9.36 (7123a24)"
+local version0938 = "tern 0.9.38 (0433d11)"
 local function modernVersion(version)
-    return version == version0936 or version == version0930 or version == "tern 0.9.23 (35c63ab)"
+    return version == version0938 or version == version0936 or version == version0930 or version == "tern 0.9.23 (35c63ab)"
 end
 local modernLoaded = false
 local modernPages = { "General", "Agents", "Appearance", "Terminal", "Lenses", "Databases", "Notebooks", "Carly", "Keyboard", "Git", "Plugins", "Sessions", "Hosts", "Advanced" }
@@ -58,10 +59,17 @@ end
 
 local layout0930 = require("./layout-0930")
 local layout0936 = require("./layout-0936")
+local layout0938 = require("./layout-0938")
 
 local function remap0936(page, selector)
     local previous = layout0930.selector(page, selector)
     return previous and layout0936.selector(page, previous)
+end
+
+local function remap0938(page, selector)
+    if page == "keyboard" then return layout0938.selector(page, selector) end
+    local previous = remap0936(page, selector)
+    return previous and layout0938.selector(page, previous)
 end
 
 local function pageStyles(page, version)
@@ -80,18 +88,24 @@ local function pageStyles(page, version)
     if not source then return "" end
     local lines = {}
     local pageScope = modernVersion(version) and controlStyles.scope(name) or scope
-    local remap
-    if version == version0930 or version == version0936 then
-        remap = version == version0936 and remap0936 or layout0930.selector
-        source = layout0930.styles(name, source, remap)
+    local updated = version == version0938
+    local with0936 = updated or version == version0936
+    local remap = updated and remap0938 or with0936 and remap0936 or version == version0930 and layout0930.selector
+    if remap then source = layout0930.styles(name, source, remap) end
+    -- 0.9.38 keyboard offsets are measured from the original table.
+    if remap and not (updated and name == "keyboard") then
         local additions = readSmall(tern.plugin.dir .. "/compat/0.9.30/prefs-" .. name .. ".css", 1024 * 1024)
-        if additions and version == version0936 then
-            additions = layout0930.styles(name, additions, layout0936.selector)
-        end
+        if additions and with0936 then additions = layout0930.styles(name, additions, layout0936.selector) end
+        if additions and updated then additions = layout0930.styles(name, additions, layout0938.selector) end
         if additions then source ..= "\n" .. additions end
     end
-    if version == version0936 then
+    if with0936 and not (updated and name == "keyboard") then
         local additions = readSmall(tern.plugin.dir .. "/compat/0.9.36/prefs-" .. name .. ".css", 1024 * 1024)
+        if additions and updated then additions = layout0930.styles(name, additions, layout0938.selector) end
+        if additions then source ..= "\n" .. additions end
+    end
+    if updated then
+        local additions = readSmall(tern.plugin.dir .. "/compat/0.9.38/prefs-" .. name .. ".css", 1024 * 1024)
         if additions then source ..= "\n" .. additions end
     end
     for line in (source .. "\n"):gmatch("([^\n]*)\n") do
@@ -102,7 +116,9 @@ local function pageStyles(page, version)
         end
     end
     local result = table.concat(lines, "\n")
-    if modernVersion(version) then result ..= "\n" .. controlStyles.fixed(name, remap, version == version0936) end
+    -- 0.9.38 sizes descriptions in ems, so hiding the English at 0px also collapses their width.
+    if updated then result ..= "\n" .. pageScope .. ".pf-doc .pf-lbl > .h{max-width:360px;}" end
+    if modernVersion(version) then result ..= "\n" .. controlStyles.fixed(name, remap, with0936, updated and layout0938.selector) end
     cache[key] = result
     return result
 end
@@ -166,7 +182,7 @@ local function poll(cx)
             cx:toast("info", "Tern 版本未通过设置页汉化校验", "为避免错译，设置页暂时保留英文。")
         end
         local snapshot = readSmall(channel .. ".controls", 512 * 1024)
-        local controls = modern and controlStyles.live(pageFiles[page] or "", snapshot, cx) or ""
+        local controls = modern and controlStyles.live(pageFiles[page] or "", snapshot, cx, version == version0938 and layout0938.selector) or ""
         if controls ~= lastControls then
             tern.css("controls", controls)
             lastControls = controls

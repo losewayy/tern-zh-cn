@@ -85,7 +85,7 @@ local buttons0936 = {
     },
 }
 
-local function fixed(page, remap, latest)
+local function fixed(page, remap, with0936, remap0938)
     if fixedCache[page] then return fixedCache[page] end
     local rules = {}
     for _, definition in ipairs(pages[page] or {}) do
@@ -105,13 +105,18 @@ local function fixed(page, remap, latest)
             icon = "-",
         }, "跟随显示器")
     end
-    if latest then
+    local buttonSelector = "section:nth-of-type(%d)>div:nth-of-type(1)>div:nth-of-type(%d)>div:nth-of-type(2)>div:nth-of-type(1)>button:nth-of-type(%d)"
+    if with0936 then
         for _, item in ipairs(buttons0936[page] or {}) do
             local section, row, button, caption = table.unpack(item)
-            addLabel(rules, page, {
-                selector = string.format("section:nth-of-type(%d)>div:nth-of-type(1)>div:nth-of-type(%d)>div:nth-of-type(2)>div:nth-of-type(1)>button:nth-of-type(%d)", section, row, button),
-                icon = "-",
-            }, caption)
+            local selector = string.format(buttonSelector, section, row, button)
+            if remap0938 then selector = remap0938(page, selector) end
+            if selector then addLabel(rules, page, { selector = selector, icon = "-" }, caption) end
+        end
+    end
+    if remap0938 and page == "general" then
+        for button, caption in ipairs({ "自动安排", "右侧", "下方" }) do
+            addLabel(rules, page, { selector = string.format(buttonSelector, 1, 3, button), icon = "-" }, caption)
         end
     end
     local css = table.concat(rules, "\n")
@@ -119,7 +124,7 @@ local function fixed(page, remap, latest)
     return css
 end
 
-local function live(page, snapshot, cx)
+local function live(page, snapshot, cx, remap)
     snapshot = snapshot or ""
     local lines = {}
     for line in snapshot:gmatch("[^\r\n]+") do table.insert(lines, line) end
@@ -142,7 +147,11 @@ local function live(page, snapshot, cx)
             elseif definition.mode == "live" and target == page then
                 local row = rows[definition.row]
                 local source = row and row[definition.item + 2]
-                addLabel(rules, target, definition, source and labels[source])
+                if source and labels[source] then
+                    local changed = table.clone(definition)
+                    if remap then changed.selector = remap(page, definition.selector) end
+                    if changed.selector then addLabel(rules, target, changed, labels[source]) end
+                end
             end
         end
     end
@@ -160,7 +169,7 @@ local function live(page, snapshot, cx)
     for name, relative in pairs(hints) do
         local hint = rows["@hint\t" .. name]
         if hint then
-            local selector = root(page) .. relative
+            local selector = root(page) .. (remap and remap(page, relative) or relative)
             local wrapping = name:match("%-status$") and 'nowrap' or 'normal'
             table.insert(rules, selector .. '{font-size:0!important;white-space:' .. wrapping .. ';}')
             table.insert(rules, selector .. '::before{content:' .. tern.json.encode(hint[3]) .. ';font-size:12px;white-space:' .. wrapping .. ';display:inline-block;}')
