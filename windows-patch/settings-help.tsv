@@ -1,0 +1,83 @@
+Open in Tern on folders, and Tern under Open with for text, code, images, databases and notebooks. Off removes them.	在文件夹右键菜单中添加“在 Tern 中打开”，并将 Tern 加入文本、代码、图片、数据库和笔记本的“打开方式”。关闭后移除这些入口。
+Check every hour, download new builds in the background and install them when you quit. Off, Tern checks only when you choose Check for updates, and a downloaded build installs only when you choose Restart to update.	每小时检查一次，后台下载新版，在退出 Tern 时安装。关闭后，只有点击「检查更新」才会检查，已下载的版本也只会在点击「重启以更新」后安装。
+Where a new agent block goes. Replace takes the tab's only pane when it is a shell idle at its prompt, and splits otherwise.	新建智能体区块的打开方式。选择“替换”时，仅在当前标签页只有一个区块且该区块是空闲 Shell 时替换它，其他情况均采用分屏。
+While Tern is in the background, an agent waiting for you (blocked or asking) posts a system notification. Clicking it goes to the agent's pane.	Tern 在后台时，智能体等待你操作或回答问题会发出系统通知；点击通知可跳转到对应区块。
+Claude's chat shows a summary of its reasoning as it works. MAX_THINKING_TOKENS=0 in the environment turns thinking off.	显示 Claude 的思考摘要；设置 MAX_THINKING_TOKENS=0 可关闭思考。
+Commands that speak ACP over stdio. Environment variables are set in settings.json.	通过标准输入输出使用 ACP 的命令。环境变量在 settings.json 中设置。
+Tools agents get in Tern's chat. Environment variables and headers are set in settings.json; ${VAR} reads the environment.	智能体在 Tern 聊天中可使用的工具。环境变量和请求头在 settings.json 中设置，${VAR} 读取环境变量。
+omp's default themes: titanium when dark, light when light. From omp's default profile (~/.omp\agent).	跟随 omp 的默认主题，深色使用 titanium，浅色使用 light。从 omp 的默认配置目录（~/.omp/agent）读取。
+The terminal grid's family, or several, most wanted first; empty uses Ioskeley Mono Term. Beside it, the size of the grid and of code in editors, diffs and chats (Ctrl+Shift+= and Ctrl+Shift+− change it and the UI font size together).	终端使用的字体，可按优先顺序填写多个，留空使用 Ioskeley Mono Term。旁边可调整终端及编辑器、差异视图和聊天中的代码字号。Ctrl+Shift+= 和 Ctrl+Shift+− 会同时调整这些字号和界面字号。
+Monospace text outside the grid: editors and code in blocks. Empty: editors follow Font, the rest use the built-in Ioskeley Mono Term.	终端之外的等宽字体，用于编辑器和区块中的代码。留空时，编辑器跟随「字体」，其他位置使用内置的 Ioskeley Mono Term。
+The interface's family, or several, most wanted first; empty uses the built-in Geist. Beside it, the size of the rest of the window: tabs, menus, blocks and settings.	界面字体，可按优先顺序填写多个，留空使用内置 Geist。旁边设置标签页、菜单、区块和设置等界面的字号。
+Added to each terminal and code column: whole px (1, -1) or a percentage (-7%), as Ghostty's adjust-cell-width. Letters keep their size.	为终端和代码的每一列增加宽度，可填写整数像素（1、-1）或百分比（-7%），类似 Ghostty 的 adjust-cell-width。字符本身大小不变。
+Draws every letter on whole pixels, as most terminals do: sharper, crisper text, with spacing up to half a pixel uneven. Off places letters at quarter pixels.	将文字对齐到整数像素，使其更锐利；字间距可能存在最多半个像素的偏差。关闭后按四分之一像素定位。
+A bell also sends a ripple through the terminal from its cursor. Off, the pane's edge flashes.	响铃时，波纹会从终端光标向外扩散。关闭后，区块的边缘会闪烁。
+Closing the window's session switches it off like an old tube. Off, it fades.	关闭当前窗口的会话时，播放类似老式显像管关机的动画。关闭后淡出。
+The mouse pointer over terminals. Links a click opens still show the hand.	鼠标移到终端上时的指针形状。可单击打开的链接仍显示为手形。
+In Tiles, tabs sit side by side on an endless strip: a three-finger swipe slides the next one in from the side it lies on, past the last tab back to the first. Clicks and keys always switch at once. Off, swipes swap at once too.	在平铺布局中，标签页排成一条循环带。三指滑动时，下一个标签页从对应方向滑入，滑过最后一页就回到第一页。鼠标和快捷键始终立即切换。关闭后，手势也立即切换。
+The system's title bar and window controls above the tab bar, in place of Tern's own at its end. Some Linux desktops (GNOME) have none to offer.	在标签栏上方使用系统标题栏和窗口按钮，替代 Tern 在标签栏末端提供的按钮。部分 Linux 桌面（如 GNOME）不提供系统标题栏。
+Icons in place of programs' own on tabs, pane rows and parked cards: program=icon pairs (codex=provider-openai, nvim=sparkle) by the program (codex, vim, shell) or its command (nvim, npm). A plugin's icon for the same program wins. program_icons in settings.json.	为程序指定图标，替换标签页、窗格列表和暂存卡片中的默认图标。在 settings.json 的 program_icons 中填写「程序=图标」，如 codex=provider-openai。可按程序名或命令名匹配，同一程序的插件图标优先。
+The pane's title with its split, float, zoom and close buttons; never, once a tab is split, or on every pane. Unless the widget bar holds the Directory widget, the header also names the directory and branch.	控制何时显示窗格标题及其分屏、浮动、放大和关闭按钮，可选从不、分屏时或始终。组件栏里没有目录组件时，标题也会显示目录和分支。
+How far panes and blocks without focus recede under a wash while a tab is split, so the focused one stands out. Off, every pane keeps its full contrast.	分屏时调暗未聚焦的窗格和区块，让当前区块更醒目。关闭后所有窗格保留原有对比度。
+How an empty Reader chat opens: a burst of ASCII glyphs, braille printed down the pane or a ripple through the dots, with omp's mark in it until the first prompt. Random picks one each time Tern starts.	阅读布局的空聊天启动时，可播放 ASCII 字符闪现、盲文字符逐行出现或点阵波纹，并显示 omp 标志直到发送第一条消息。选「随机」时每次启动 Tern 都会重新挑选。
+omp's thoughts stay open in full, in line with the answer, without the "Thought" row that folds them. The one in progress keeps its spinner and timer.	在回复中完整展开 omp 的思考，不显示用于折叠的“思考”行。正在进行的思考仍显示转动图标和计时器。
+omp's composer stays open in full when you move to another pane. Off, it folds to one row — the session's name, any unsent draft and the usage — giving its room to the conversation.	切换到其他区块时，omp 输入框仍保持展开。关闭后收起为一行，显示会话名、未发送草稿和用量，为对话留出更多空间。
+omp's running subagents and background jobs show as cards over the composer. Off, they show as before the tray: counts of the running agents and jobs over the composer, a click on one opening the agents or the jobs list. Running sessions switch at once.	在输入框上方用卡片显示 omp 正在运行的子智能体和后台任务。关闭后改用计数，可点击打开对应列表。运行中的会话会立即切换。
+How omp's composer shows your draft. Markdown styles it as it will read, as Notion does: bold, code, links, headings, lists and quotes, their marks hidden until the caret reaches them. Plain text shows every character as typed.	选择 omp 如何显示草稿。Markdown 模式会直接显示粗体、代码、链接、标题、列表和引用，光标移到对应位置时才显示标记。纯文本模式会原样显示输入。
+Annotated keeps headings at text size, bold with a dim # marker, as omp's terminal view does. Automatic follows the chat style: Sized in Reader, Annotated in Spine and Console.	“标注”使用与正文相同的字号、粗体和淡色 # 标记。“自动”随聊天布局变化：阅读布局使用大字号标题，时间线和控制台布局使用标注。
+Long lines in code blocks and code in replies wrap to the conversation's width. Off, they stay on one line and the block scrolls sideways.	回复中的代码长行按聊天宽度自动换行。关闭后保持单行，可横向滚动。
+How native surfaces show diffs. Split puts old and new side by side when the pane is wide enough.	原生界面的差异显示方式。选择“分栏”且区块足够宽时，将修改前后的内容并排显示。
+Ease mouse-wheel steps in terminals, files, lists and canvases. Off, scrolling is immediate and terminals scroll by whole rows. Trackpads follow the fingers directly and programs that handle the mouse keep their own scrolling.	让终端、文件、列表和画布中的滚轮操作更平滑。关闭后立即滚动，终端按整行滚动。触控板跟随手指移动，自己处理鼠标输入的程序仍使用原有滚动方式。
+Stretch and spring back when scrolling past the edges of terminals, files, lists and canvases. Off, scrolling stops at the edge.	在终端、文件、列表和画布中滚动超出边缘时，拉伸后回弹。关闭后在边缘停止滚动。
+When terminals show their draggable scrollbar. Automatic shows it while scrolling or when the pointer nears the right edge.	选择终端何时显示可拖动的滚动条。选择「自动」时，滚动期间或指针靠近右边缘时会显示。
+Lines each terminal keeps, compressed in memory in the session daemon and in this window; lowering it frees the oldest at once, Clear frees them all. Crash recovery saves each terminal's newest 2 MiB.	每个终端保留的历史行数，压缩存储在会话服务和窗口内存中。调低会立即释放最早的内容，清空会释放全部内容。崩溃恢复为每个终端保存最近 2 MiB。
+Programs that speak the Tern Surface Protocol (omp) draw native views. Off, they draw in cells.	支持 Tern Surface Protocol 的程序可显示原生界面；关闭后改用字符界面。
+A command's longer output folds to its first and last lines once it finishes, and one command keeps this many lines or an eighth of the scrollback, whichever is more. Never: every line stays.	命令结束后，将超长输出折叠为开头和结尾。每条命令保留此行数或终端历史行数的八分之一，取较大值。选择“从不”时保留所有行。
+Select with Shift and the arrows or by dragging in omp's composer, then type over it, Ctrl+X, Ctrl+C or Ctrl+A; Ctrl+Z undoes instead of suspending omp. Off, or in Vim mode, every key goes to the program.	在 omp 输入框中，可用 Shift 加方向键或拖动选择文字，再输入覆盖，也可用 Ctrl+X、Ctrl+C 或 Ctrl+A。Ctrl+Z 会撤销编辑。关闭此项或使用 Vim 模式时，按键都交给程序。
+The keyboard corrects words and suggests the next one in omp's and agent chats' composers, as in a messaging app. Off, what you type goes in as typed.	在 omp 和智能体聊天输入框中自动纠正单词并建议后续文字。关闭后保留原始输入。
+Tern draws the shell's prompt line itself (zsh, bash, fish, nushell and PowerShell), so it never wraps or smears on resize. Applies to new blocks.	由 Tern 原生绘制 zsh、bash、fish、nushell 和 PowerShell 的提示符，调整窗口大小时不会错行或残留。对新建区块生效。
+Where the parts below start. Picking a preset puts every part back to its own. Your p10k config takes over only where zsh runs powerlevel10k; the others work in zsh, bash, fish, nushell and PowerShell, with nothing to install.	选择下方各项的初始配置。选中预设会将所有组件恢复到该预设的设置。p10k 配置只在运行 powerlevel10k 的 zsh 中接管，其他预设可直接用于 zsh、bash、fish、nushell 和 PowerShell。
+How blocks end and divide. Applies to block fill.	设置区块末端的形状和分隔方式。仅在使用色块填充时生效。
+The frame's right ends, down the right edge. Applies with a frame.	设置边框右侧的末端样式。仅在使用边框时生效。
+What goes between segments. Applies to text fill.	设置提示符片段之间的分隔符。仅在使用文字填充时生效。
+What the bar shows, left and right, in order: one set for every style. Drag to reorder or move a segment to the other side. Applies at once to every pane.	每种样式可分别设置提示符左右两侧的组件及顺序。拖动可排序或移至另一侧，更改立即应用到所有区块。
+Earlier prompts shrink to their prompt character, like powerlevel10k's transient prompt. Off keeps a dim copy of each bar.	将此前的提示符缩为一个提示字符，类似 powerlevel10k 的瞬时提示符。关闭后保留淡化的完整提示栏。
+vim, tmux and programs over ssh copy with OSC 52. Ask shows what a program copies first. Programs never read the clipboard.	允许 Vim、tmux 及 SSH 远程程序通过 OSC 52 复制内容到剪贴板。“询问”会先展示待复制的内容。程序无法读取剪贴板。
+Restored database blocks open their file at once. Off, they wait for Open.	恢复数据库区块时立即打开原文件；关闭后，需要点击“打开”才会加载。
+What the open and save dialogs offer before All files. Patterns are separated by spaces.	打开和保存对话框在“所有文件”之前提供的文件类型。多个匹配模式用空格分隔。
+Tab inserts a tab. Off, it inserts spaces.	按 Tab 插入制表符；关闭后插入空格。
+The editor and its results sit side by side. Off, results go below.	编辑器和查询结果并排显示；关闭后结果显示在下方。
+SQL may load extension libraries itself. Only turn on for databases you trust.	允许 SQL 自行加载扩展库。请仅对可信数据库开启。
+The Python this machine's notebooks' kernels run, unless a notebook chose its own. Empty picks one for each notebook. Notebooks on other hosts pick on their host.	本机笔记本内核使用的 Python；笔记本单独指定了解释器时优先使用其设置。留空时逐个选择，其他主机上的笔记本由对应主机选择。
+Long lines in code cells wrap. Markdown cells always wrap.	代码单元格中的长行自动换行。Markdown 单元格始终换行。
+How matplotlib figures render: PNG, sharp PNG for Retina screens, or vector SVG. Applies to kernels started after the change.	matplotlib 图像的显示格式：PNG、适合 Retina 屏幕的高清 PNG，或矢量 SVG。仅对修改后启动的内核生效。
+Outputs with scripts (Plotly, Bokeh, widgets' HTML) run in a web view. Off, they show statically.	包含脚本的输出（如 Plotly、Bokeh 和交互组件的 HTML）在网页视图中运行；关闭后以静态内容显示。
+The omp model Carly thinks with: a role (@smol, @default) or a model name. She runs on your omp's sign-ins.	Carly 使用的 OMP 模型，可以填写角色（@smol、@default）或模型名称；使用你在 OMP 中登录的账号。
+The realtime voice the microphone talks to (on Codex: arbor, breeze, cove, ember, juniper, maple, sol, spruce, vale). Empty uses omp's. Voice needs omp signed in to ChatGPT (Codex), or omp's live.endpoint set to your own realtime server.	麦克风对话使用的实时语音声音。Codex 支持 arbor、breeze、cove、ember、juniper、maple、sol、spruce 和 vale。留空跟随 omp。使用语音需要在 omp 登录 ChatGPT（Codex），或通过 live.endpoint 指定自己的实时服务器。
+Opening Carly turns the microphone on, so you can talk right away. Either way, the microphone or ↵ in an empty field turns it on and off.	打开 Carly 时自动开启麦克风，方便立即说话。无论此项是否开启，都可以点击麦克风或在空输入框中按回车来开关麦克风。
+Carly goes through HEARTBEAT.md this often and speaks up only when something needs you. Nothing runs while the checklist is empty.	Carly 按此间隔检查 HEARTBEAT.md，仅在有事需要你时提醒。检查表为空时不运行。
+Drop hangs a card from the top of the screen; drag its edges to size it. Summon opens a single line near the top, as Spotlight does, and grows with the output. Global hotkeys › Quick terminal shows and hides it; so does `tern quick`. · quick_style	「下拉」在屏幕顶部挂出可拖动边缘调整大小的窗口。「召唤」在顶部附近打开一行输入，像 Spotlight 一样随输出扩展。用「全局快捷键 → 快速终端」或 tern quick 显示和隐藏。· quick_style
+Japanese, Chinese, Korean and other input methods compose what you type in terminals and programs' composers. Off, keys type the keyboard layout's characters there, and Android's keyboard types each key at once instead of holding a word back until it's finished. · terminal_ime	在终端和程序的输入框中，用日语、中文、韩语等输入法组合文字。关闭后直接输入键盘布局中的字符，Android 键盘也会逐键输入。· terminal_ime
+Runs through omp with its sign-ins: an omp model or role. Empty uses omp's commit role, else its smol role.	通过 omp 已登录的账号运行，可填写模型名或角色。留空时使用 omp 的 commit 角色，未配置该角色时使用 smol 角色。
+Plugins in the plugins folder add blocks, lenses, commands and styles. Off loads none.	从插件目录加载扩展区块、原生视图、命令和样式。关闭后不加载任何插件。
+While the daemon runs, Tern's icon in the system tray shows what is working and what needs you, and opens Tern, a new window or a kept one. Stop Sessions is there too.	会话服务运行时，系统托盘中的 Tern 图标显示工作状态和待处理事项，可打开 Tern、新窗口或保留的窗口，也可停止会话。
+In the side tab list and Mission Control. Stay keeps this session until a double click; the session switcher (Ctrl+Shift+Space) and the inbox always switch.	适用于侧边标签列表和窗口总览。选择“保持当前会话”时，需双击才切换；会话切换器（Ctrl+Shift+Space）和收件箱始终会切换。
+Hosts the last window used attach again in the background. Off, they stay saved: Settings › Hosts lists them to connect when you choose. Sessions on this PC always come back: the daemon keeps them.	在后台重新连接上个窗口使用的远程主机。关闭后仍保留主机，可在“设置 › 主机”中手动连接。本机会话始终由会话服务恢复。
+Closing a block, tab or session ends its programs. Running programs asks only when one is busy (a command, an agent mid-turn, an editor); idle shells and agents close at once. A locked session refuses to close either way.	关闭区块、标签页或会话会结束其程序。选「程序运行时」只会在命令、正在回答的智能体或编辑器忙碌时询问，空闲的 Shell 和智能体会立即关闭。已锁定的会话始终无法关闭。
+A session closes once its last tab closes or moves away, and the window shows the one before it; turning this on closes the empty ones now. Locked sessions, sessions with parked panes and the last session stay.	最后一个标签页关闭或移出后，关闭空会话并回到前一个会话。开启后立即处理现有空会话。已锁定的会话、含暂存窗格的会话和最后一个会话会保留。
+Let tern web serve offer the sessions on this PC to browsers. Off, it refuses to start; connecting to other hosts works either way. Phones and other computers can't connect to Windows yet.	允许 tern web serve 将本机会话提供给浏览器；关闭后此命令无法启动，但仍可连接其他主机。Windows 暂不支持手机或其他电脑连接进来。
+Say when a remote host can't be reached or its connection drops. Off, or for a host you quiet with its bell, only its status shows it; a connection you start still says why it failed.	远程主机无法连接或连接中断时通知。关闭或将某个主机静音后，仅显示状态；主动连接失败时仍会说明原因。
+So agents on the machine use your models. Providers that rotate sign-in tokens may sign this computer out after the machine refreshes them	让远程机器上的智能体使用你已登录的模型。某些服务商会轮换登录令牌，远程机器刷新令牌后，可能会让这台电脑退出登录。
+What draws Tern's windows. Automatic uses the graphics card and stops using one that stops responding. Applies after a restart.	绘制 Tern 窗口的方式。“自动”使用显卡，并在显卡无响应时停止使用它。重启后生效。
+Smooth edges on shapes, borders and strokes. Text keeps its own smoothing.	平滑图形、边框和线条的边缘；文字使用独立的平滑方式。
+Shades every edge at several samples per pixel: finer curves and hairlines, more GPU work. Lowered to what the GPU supports.	对每个像素的边缘进行多次采样，使曲线和细线更平滑，但会增加 GPU 负担。采样数超出 GPU 支持范围时自动降低。
+Most frames a second Tern draws. Lower uses less power on fast displays; it rounds down to an even share of the display's refresh, so 60 draws 55 on a 165 Hz display.	Tern 每秒最多绘制的帧数。在高刷新率屏幕上调低帧率可省电。帧率会向下取到屏幕刷新率能整除的一档，例如 165 Hz 屏幕设为 60 时实际是 55 帧。
+Frames wait for the display's refresh. Off shows each one at once: a little sooner, but it may tear. Doesn't change the frame rate.	等待显示器刷新后再显示画面。关闭后立即显示每一帧，延迟略低，但可能出现画面撕裂。帧率保持原值。
+The settings changed from their defaults, as JSON. Reload applies edits made by hand.	保存与默认值不同的设置；手动编辑 JSON 后可重新加载。
+When Tern crashes, send the error, recent log lines and system and GPU details to Stencil. Reports also stay in the logs folder.	当 Tern 崩溃时，向 Stencil 发送错误、最近的日志以及系统和显卡信息；报告也会保留在日志文件夹中。
+CSS themes here (NAME.css, each built on another theme) join the built-in ones and change as you edit them. Make the folder if it is missing.	在此放置 NAME.css 主题文件，每个主题基于另一个主题扩展，与内置主题一起列出。编辑后即时更新，目录不存在时可自行创建。
+Sublime syntaxes here (NAME.sublime-syntax) highlight more languages, or replace the built-in ones. Make the folder if it is missing; changes show after a restart.	在此放置 NAME.sublime-syntax 文件，为更多语言添加高亮或替换内置语法。目录不存在时可自行创建，更改在重启后生效。
+Where Tern reads omp's theme choice (config.yml) and your themes in themes/, following them as they change. Empty uses the folder omp itself would.	Tern 在此读取 OMP 主题配置 config.yml 及 themes/ 目录，留空使用 OMP 默认路径。
+The grid's font family. Empty uses Tern's monospace face.	表格使用的字体。留空则使用 Tern 的等宽字体。
+The SQL editor's font family. Empty uses Tern's monospace face.	SQL 编辑器使用的字体。留空则使用 Tern 的等宽字体。
+Text and background, as #rrggbb. Empty keeps the theme's.	文字和背景颜色，格式为 #rrggbb。留空则沿用主题颜色。
