@@ -180,4 +180,4 @@ local function live(page, snapshot, cx, remap)
     return cachedCss
 end
 
-return { scope = scope, fixed = fixed, live = live }
+return { scope = scope, fixed = fixed, live = live, addLabel = addLabel }

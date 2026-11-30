@@ -365,7 +365,7 @@ public static class TernAutoBridge {
                         Publish(channel + ".version", version);
                         while (!parent.HasExited && IsWindow(hwnd)) {
                             try {
-                                string page = SettingsPage(root, version == "tern 0.9.23 (35c63ab)" || version == "tern 0.9.30 (fe54a4c)" || version == "tern 0.9.36 (7123a24)" || version == "tern 0.9.38 (0433d11)");
+                                string page = SettingsPage(root, version == "tern 0.9.23 (35c63ab)" || version == "tern 0.9.30 (fe54a4c)" || version == "tern 0.9.36 (7123a24)" || version == "tern 0.9.38 (0433d11)" || version == "tern 0.9.39 (9ca0ebf)");
                                 if (page != lastPage) { Publish(channel + ".page", page); lastPage = page; }
                                 string controls = SettingsControls(page);
                                 if (controls != lastControls) { Publish(channel + ".controls", controls); lastControls = controls; }

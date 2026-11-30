@@ -24,8 +24,9 @@ local scope = "main#panel > .tn-stage > .pf.sheet > .pf-scroll > "
 local version0930 = "tern 0.9.30 (fe54a4c)"
 local version0936 = "tern 0.9.36 (7123a24)"
 local version0938 = "tern 0.9.38 (0433d11)"
+local version0939 = "tern 0.9.39 (9ca0ebf)"
 local function modernVersion(version)
-    return version == version0938 or version == version0936 or version == version0930 or version == "tern 0.9.23 (35c63ab)"
+    return version == version0939 or version == version0938 or version == version0936 or version == version0930 or version == "tern 0.9.23 (35c63ab)"
 end
 local modernLoaded = false
 local modernPages = { "General", "Agents", "Appearance", "Terminal", "Lenses", "Databases", "Notebooks", "Carly", "Keyboard", "Git", "Plugins", "Sessions", "Hosts", "Advanced" }
@@ -60,6 +61,7 @@ end
 local layout0930 = require("./layout-0930")
 local layout0936 = require("./layout-0936")
 local layout0938 = require("./layout-0938")
+local layout0939 = require("./layout-0939")
 
 local function remap0936(page, selector)
     local previous = layout0930.selector(page, selector)
@@ -77,6 +79,10 @@ local function pageStyles(page, version)
     if not name then return "" end
     local key = version .. ":" .. name
     if cache[key] then return cache[key] end
+    if version == version0939 then
+        cache[key] = layout0939.styles(name)
+        return cache[key]
+    end
     local directory = tern.plugin.dir
     if modernVersion(version) then
         directory ..= "/compat/0.9.23"
@@ -182,7 +188,8 @@ local function poll(cx)
             cx:toast("info", "Tern 版本未通过设置页汉化校验", "为避免错译，设置页暂时保留英文。")
         end
         local snapshot = readSmall(channel .. ".controls", 512 * 1024)
-        local controls = modern and controlStyles.live(pageFiles[page] or "", snapshot, cx, version == version0938 and layout0938.selector) or ""
+        local dynamic = modern and (version ~= version0939 or page == "General" or page == "Databases")
+        local controls = dynamic and controlStyles.live(pageFiles[page] or "", snapshot, cx, (version == version0938 or version == version0939) and layout0938.selector) or ""
         if controls ~= lastControls then
             tern.css("controls", controls)
             lastControls = controls
